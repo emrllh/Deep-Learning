@@ -1,0 +1,151 @@
+{
+  "name": "Titanic Python Analysis",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "question"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        -32
+      ],
+      "id": "f6c9318a-b3be-48ad-ac21-9fdf608b08c9",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "data = [item[\"json\"] for item in _items]\n\nclasses = {}\n\nfor row in data:\n    pclass = row.get(\"Pclass\")\n    survived = row.get(\"Survived\")\n\n    if pclass is None or survived is None:\n        continue\n\n    pclass = int(pclass)\n    survived = int(survived)\n\n    if pclass not in classes:\n        classes[pclass] = {\"passengers\": 0, \"survivors\": 0}\n\n    classes[pclass][\"passengers\"] += 1\n    classes[pclass][\"survivors\"] += survived\n\nresults = []\n\nfor pclass, values in sorted(classes.items()):\n    total = values[\"passengers\"]\n    survivors = values[\"survivors\"]\n\n    results.append({\n        \"class\": pclass,\n        \"passengers\": total,\n        \"survivors\": survivors,\n        \"survival_rate\": round(survivors / total * 100, 2)\n    })\n\nreturn [{\"json\": {\"class_analysis\": results}}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        -32
+      ],
+      "id": "c631c96e-aabe-4488-8a12-178a162cd945",
+      "name": "Code in Python"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "IE6bVY7IAFxQ1nIo",
+          "mode": "list",
+          "cachedResultName": "Titanic Data",
+          "cachedResultUrl": "/projects/P9jY8fVKbU1KLOZg/datatables/IE6bVY7IAFxQ1nIo"
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        -32
+      ],
+      "id": "0fe92ce0-8b54-4631-9f9e-449fbea0da14",
+      "name": "Get row(s)"
+    },
+    {
+      "parameters": {
+        "operation": "html",
+        "binaryPropertyName": "html",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        896,
+        -32
+      ],
+      "id": "37736e99-4981-4cf8-97fa-cdee8c6e1a5a",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.all().map(item => item.json);\n\nconst report = data[0].class_analysis || [];\n\nconst labels = report.map(x => `Class ${x.class}`);\nconst rates = report.map(x => x.survival_rate);\n\nconst html = `\n<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n<title>Titanic Data Analysis Report</title>\n<script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>\n<style>\nbody { font-family: Arial; margin: 40px; background: #f5f7fa; }\nh1 { color: #17365d; }\n.card { background: white; padding: 20px; margin: 20px 0; border-radius: 10px; }\n</style>\n</head>\n<body>\n<h1>Titanic Data Analysis Report</h1>\n<p>Analysis of passenger survival by class</p>\n\n<div class=\"card\">\n<h2>Survival rates by passenger class</h2>\n<canvas id=\"chart\"></canvas>\n</div>\n\n<script>\nnew Chart(document.getElementById('chart'), {\n type: 'bar',\n data: {\n  labels: ${JSON.stringify(labels)},\n  datasets: [{\n   label: 'Survival rate (%)',\n   data: ${JSON.stringify(rates)}\n  }]\n },\n options: { scales: { y: { beginAtZero: true, max: 100 } } }\n});\n</script>\n\n</body>\n</html>\n`;\n\nreturn [{json: {html}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        -32
+      ],
+      "id": "107df65a-1cdb-4c0b-a859-1ca70c1a52d1",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e77ea0c6-3d9f-4849-8974-21f236a80b7c",
+  "meta": {
+    "instanceId": "360791c1d06fbc6749d7f82ecd29f6ffd7aef152c2cd3e902cccce12302a3796"
+  },
+  "nodeGroups": [],
+  "id": "d7gF8233bM2oJXXc",
+  "tags": []
+}

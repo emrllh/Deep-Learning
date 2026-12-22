@@ -1,0 +1,119 @@
+{
+  "name": "Titanic Report Download",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "titanic-report-download",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3ea61a54-87ae-4751-b158-97f42b37df84",
+      "name": "Webhook",
+      "webhookId": "3a2b8bb1-de6c-4d9b-8a7d-7b8ed1e4d799"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "d7gF8233bM2oJXXc",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/d7gF8233bM2oJXXc",
+          "cachedResultName": "Titanic Python Analysis"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "question": "Generate the Titanic analysis report with charts"
+          },
+          "matchingColumns": [
+            "question"
+          ],
+          "schema": [
+            {
+              "id": "question",
+              "displayName": "question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "3df3c47a-c320-44aa-a651-e5746593c20d",
+      "name": "Execute Sub-workflow"
+    },
+    {
+      "parameters": {
+        "respondWith": "binary",
+        "responseDataSource": "set",
+        "inputFieldName": "html",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        16
+      ],
+      "id": "4a2f28fc-5031-4f2a-a334-a7dbdca69226",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Execute Sub-workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Sub-workflow": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "83cf745c-039b-47bc-9fe9-94cb06b25fe0",
+  "meta": {
+    "instanceId": "360791c1d06fbc6749d7f82ecd29f6ffd7aef152c2cd3e902cccce12302a3796"
+  },
+  "nodeGroups": [],
+  "id": "5vn1thbftMOzgJIE",
+  "tags": []
+}

@@ -1,0 +1,443 @@
+{
+  "name": "AI Data Cleaning and Feature Engineering Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -592,
+        96
+      ],
+      "id": "501fe1ee-b709-4e45-a164-18b6bcbc00f1",
+      "name": "When chat message received",
+      "webhookId": "4ddf75c2-7492-47b4-9f08-ef5a0b067039"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You areYou are a Titanic Dataset Data Analyst.\nAnswer questions using the Titanic CSV dataset.\nCalculate statistics accurately.\nExplain results in simple language.\nNever invent data or statistics. a helpful assistant"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -304,
+        -16
+      ],
+      "id": "a40a7d48-8b1e-4140-a1bf-4ddf3975d3b1",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6.1-terra"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -352,
+        224
+      ],
+      "id": "3da84183-dc8f-468f-82ba-95437b3d9971",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Use this tool to analyze the Titanic dataset\nand answer passenger-related questions.",
+        "language": "python",
+        "pythonCode": "# Example: convert the incoming query to uppercase and return it\nreturn \"Titanic data analyst is ready. Waiting for dataset.\""
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        -224,
+        224
+      ],
+      "id": "bc317652-dfe3-4ef7-8ca3-1954d92fa2fa",
+      "name": "Code Tool"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "titanic-upload",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        -592,
+        416
+      ],
+      "id": "b6aff5ae-655c-4b87-a04f-15f7bf26a106",
+      "name": "Webhook",
+      "webhookId": "81324e4c-62b0-4939-bc9c-4b2b09e98bbb"
+    },
+    {
+      "parameters": {
+        "binaryPropertyName": "file",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        -368,
+        416
+      ],
+      "id": "6ec1f1ce-68ec-41d6-92dc-3d1044b15838",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "IE6bVY7IAFxQ1nIo",
+          "mode": "list",
+          "cachedResultName": "Titanic Data",
+          "cachedResultUrl": "/projects/P9jY8fVKbU1KLOZg/datatables/IE6bVY7IAFxQ1nIo"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "PassengerId",
+              "displayName": "PassengerId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Survived",
+              "displayName": "Survived",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pclass",
+              "displayName": "Pclass",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sex",
+              "displayName": "Sex",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Age",
+              "displayName": "Age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "SibSp",
+              "displayName": "SibSp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Parch",
+              "displayName": "Parch",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ticket",
+              "displayName": "Ticket",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Fare",
+              "displayName": "Fare",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Cabin",
+              "displayName": "Cabin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Embarked",
+              "displayName": "Embarked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -144,
+        416
+      ],
+      "id": "7484d5ea-d798-476e-9b92-622f8e1b390e",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "IE6bVY7IAFxQ1nIo",
+          "mode": "list",
+          "cachedResultName": "Titanic Data",
+          "cachedResultUrl": "/projects/P9jY8fVKbU1KLOZg/datatables/IE6bVY7IAFxQ1nIo"
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        -96,
+        224
+      ],
+      "id": "7244ff33-4cf9-4f9f-a73a-28968096c48e",
+      "name": "Get row(s) in Data table",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "content": "## ",
+        "height": 288,
+        "width": 1136,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1008,
+        -16
+      ],
+      "typeVersion": 1,
+      "id": "f4de5514-f331-4133-90bf-f8bdb8a93f4e",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## \n",
+        "height": 224,
+        "width": 1152
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -976,
+        416
+      ],
+      "typeVersion": 1,
+      "id": "f3c45feb-200b-4355-b254-c07eb2921583",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "description": "You MUST call this tool for every question requiring\nTitanic dataset calculations, filtering, grouping,\naverages, percentages, or comparisons.\nNever estimate these results yourself.",
+        "workflowId": {
+          "__rl": true,
+          "value": "d7gF8233bM2oJXXc",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/d7gF8233bM2oJXXc",
+          "cachedResultName": "Titanic Python Analysis"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "question": "={{ $fromAI('question', 'The analysis question') }}"
+          },
+          "matchingColumns": [
+            "question"
+          ],
+          "schema": [
+            {
+              "id": "question",
+              "displayName": "question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        336
+      ],
+      "id": "7ef51002-3b3c-4b0a-92e4-afd8671468c0",
+      "name": "Call 'Titanic Python Analysis'"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in Data table": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Titanic Python Analysis'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f6ceb667-045b-40f2-8003-640ce6d9e53c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "360791c1d06fbc6749d7f82ecd29f6ffd7aef152c2cd3e902cccce12302a3796"
+  },
+  "nodeGroups": [],
+  "id": "8lMD5WV4ntndK0YQ",
+  "tags": []
+}
